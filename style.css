@@ -1,0 +1,214 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 0;
+}
+
+/* Full Page Layout */
+.body {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 150px);
+    grid-template-rows: repeat(auto-fill, 150px);
+}
+
+/* Animated Background Pattern */
+.pattern {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url(./bushati.png), url(./bushati.png);
+    background-size: 150px 150px;
+    background-repeat: repeat;
+    background-position: 0 0, 0 75px;
+    animation: movePattern 20s linear infinite;
+}
+
+@keyframes movePattern {
+    0% { background-position: 0 0, 0 75px; }  
+    100% { background-position: 450px 0, -450px 75px; }
+}
+
+/* About Us Section */
+.about-us {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    text-align: center;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.content {
+    position: relative;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 700px;
+}
+
+.about-us h2, .about-us p {
+    font-family: 'Courier New', Courier, monospace;
+    color: #fff;
+}
+
+.about-us h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.about-us p {
+    max-width: 600px;
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+/* Image Carousel */
+.carousel {
+    width: 80%;
+    max-width: 600px;
+    overflow: hidden;
+    position: relative;
+    margin: 50px auto;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-images {
+    display: flex;
+    transition: transform 1s ease-in-out;
+}
+
+.carousel img {
+    width: 100%;
+    height: 87vh;
+    flex-shrink: 0;
+}
+
+/* Contact Section */
+.contact {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Location Section */
+.location {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    flex-direction: column;
+}
+
+.location .content {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 80vw;
+    max-width: 1000px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.location iframe {
+    flex: 1;
+    min-width: 400px;
+    max-width: 600px;
+    height: 450px;
+    border-radius: 10px;
+}
+
+.location .contact {
+    flex: 1;
+    font-size: 20px;
+    min-width: 300px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content {
+        font-size: 20px;
+        width: 90%;
+    }
+    .carousel {
+        width: 90%;
+        max-width: 400px;
+    }
+    .carousel img {
+        height: 50vh;
+    }
+    .about-us h2 {
+        font-size: 1.8em;
+    }
+    .about-us p {
+        font-size: 1em;
+    }
+    .location iframe {
+        width: 90%;
+        min-width: unset;
+    }
+    .location {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        font-size: 18px;
+        width: 95%;
+    }
+    .carousel {
+        max-width: 300px;
+    }
+    .carousel img {
+        height: 40vh;
+    }
+    .about-us h2 {
+        font-size: 1.5em;
+    }
+    .about-us p {
+        font-size: 0.9em;
+    }
+    .location iframe {
+        width: 95%;
+    }
+    .contact {
+        font-size: 18px;
+    }
+}
