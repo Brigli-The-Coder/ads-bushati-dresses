@@ -64,15 +64,20 @@
 
         setInterval(slideImages, 2000);
 
-        function autoScroll() {
-            const documentHeight = document.documentElement.scrollHeight;
-            const windowHeight = window.innerHeight;
+        // Ul te seksioni tjeter sipas pozicionit te tij (jo sipas pikseleve),
+        // keshtu nuk del kurre copeze e seksionit paraardhes.
+        const sections = Array.from(document.querySelectorAll('.body, .about-us, .location'));
 
-            if (window.scrollY + windowHeight >= documentHeight - 1) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                window.scrollBy({ top: windowHeight, behavior: 'smooth' });
-            }
+        function autoScroll() {
+            // gjej seksionin me te afert me pozicionin aktual (punon edhe nese e leviz vete)
+            let current = 0;
+            let best = Infinity;
+            sections.forEach((s, i) => {
+                const d = Math.abs(s.offsetTop - window.scrollY);
+                if (d < best) { best = d; current = i; }
+            });
+            const next = (current + 1) % sections.length;
+            sections[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // Scroll çdo 15 sekonda
