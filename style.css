@@ -1,5 +1,23 @@
-/* General Reset */
-* {
+/* =========================================================
+   Bushati Dresses - responsive stylesheet
+   Punon nga telefonat e vegjël deri te TV 4K.
+   Gjithçka matet në rem / clamp / vw / vh, që faqja të
+   shkallëzohet vetë sipas ekranit.
+   ========================================================= */
+
+/* ---------- Variablat ---------- */
+:root {
+    --tile: 9.4rem;                 /* madhësia e modelit në sfond */
+    --photo-fit: cover;             /* ndrysho në "contain" nëse do të shfaqet foto e plotë pa prerje */
+    --photo-ratio: 3 / 4;           /* raporti i fotove (portret). Ndrysho nëse fotot janë të tjera */
+    --radius: 0.8rem;
+    --font: 'Courier New', Courier, monospace;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -7,208 +25,276 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--font);
+    background: #000;
+    overflow-x: hidden;
 }
 
 ::-webkit-scrollbar {
     width: 0;
 }
 
-/* Full Page Layout */
+img,
+video,
+iframe {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- Seksioni 1: Karuseli mbi sfondin e animuar ---------- */
 .body {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100svh;
     overflow: hidden;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 150px);
-    grid-template-rows: repeat(auto-fill, 150px);
 }
 
-/* Animated Background Pattern */
 .pattern {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image: url(./bushati.png), url(./bushati.png);
-    background-size: 150px 150px;
-    background-repeat: repeat;
-    background-position: 0 0, 0 75px;
-    animation: movePattern 20s linear infinite;
-}
-
-@keyframes movePattern {
-    0% { background-position: 0 0, 0 75px; }  
-    100% { background-position: 450px 0, -450px 75px; }
-}
-
-/* About Us Section */
-.about-us {
-    position: relative;
-    width: 100%;
-    height: 100vh;
+    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    padding: 20px;
-    text-align: center;
+    padding: clamp(0.75rem, 3vh, 3rem) clamp(0.75rem, 3vw, 3rem);
+    background-image: url(./bushati.png), url(./bushati.png);
+    background-size: var(--tile) var(--tile);
+    background-repeat: repeat;
+    background-position: 0 0, 0 calc(var(--tile) / 2);
+    animation: movePattern 20s linear infinite;
 }
 
-.background-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
+/* Lëvizja është shumëfish i madhësisë së modelit, kështu cikli
+   përsëritet pa kërcime në çdo ekran */
+@keyframes movePattern {
+    from {
+        background-position: 0 0, 0 calc(var(--tile) / 2);
+    }
+    to {
+        background-position: calc(var(--tile) * 3) 0, calc(var(--tile) * -3) calc(var(--tile) / 2);
+    }
 }
 
-.content {
-    position: relative;
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    padding: 20px;
-    border-radius: 10px;
-    width: 80%;
-    max-width: 700px;
-}
-
-.about-us h2, .about-us p {
-    font-family: 'Courier New', Courier, monospace;
-    color: #fff;
-}
-
-.about-us h2 {
-    font-size: 2em;
-    margin-bottom: 15px;
-}
-
-.about-us p {
-    max-width: 600px;
-    font-size: 1.2em;
-    line-height: 1.6;
-}
-
-/* Image Carousel */
+/* ---------- Karuseli ---------- */
 .carousel {
-    width: 80%;
-    max-width: 600px;
-    overflow: hidden;
     position: relative;
-    margin: 50px auto;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3);
+    background: #111;
+
+    /* Gjerësia kufizohet nga gjerësia E DHE nga lartësia e ekranit,
+       kështu foto nuk del kurrë jashtë ekranit dhe nuk deformohet */
+    width: min(100%, calc((100svh - 2 * clamp(0.75rem, 3vh, 3rem)) * 3 / 4), 70rem);
 }
 
 .carousel-images {
     display: flex;
     transition: transform 1s ease-in-out;
+    will-change: transform;
 }
 
 .carousel img {
+    flex: 0 0 100%;
     width: 100%;
-    height: 87vh;
-    flex-shrink: 0;
+    height: auto;
+    aspect-ratio: var(--photo-ratio);
+    object-fit: var(--photo-fit);   /* ruan proporcionet, pa shtrirje */
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-/* Contact Section */
-.contact {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 20px;
-    text-align: center;
-    margin: 20px 0;
+.navigation {
+    display: none;
 }
 
-/* Location Section */
+/* ---------- Video në sfond (për seksionet 2 dhe 3) ---------- */
+.background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ---------- Seksioni 2: Rreth nesh ---------- */
+.about-us,
 .location {
     position: relative;
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    padding: 20px;
-    flex-direction: column;
+    padding: clamp(1rem, 4vw, 4rem);
+    isolation: isolate;             /* që z-index:-1 i videos të mos dalë pas body */
 }
 
+.about-us {
+    text-align: center;
+}
+
+.content {
+    position: relative;
+    color: #fff;
+    font-weight: bold;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border-radius: var(--radius);
+    width: min(100%, 60rem);
+    background: rgba(0, 0, 0, 0.35);
+    text-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.6);
+}
+
+.about-us h2,
+.about-us p {
+    font-family: var(--font);
+    color: #fff;
+}
+
+.about-us h2 {
+    font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.about-us p {
+    max-width: 42rem;
+    margin: 0 auto;
+    font-size: clamp(1rem, 0.85rem + 0.8vw, 1.6rem);
+    line-height: 1.6;
+}
+
+/* ---------- Seksioni 3: Vendndodhja ---------- */
 .location .content {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    width: 80vw;
-    max-width: 1000px;
-    padding: 20px;
-    border-radius: 10px;
+    gap: clamp(1rem, 3vw, 3rem);
+    width: min(100%, 75rem);
     text-align: center;
 }
 
 .location iframe {
-    flex: 1;
-    min-width: 400px;
-    max-width: 600px;
-    height: 450px;
-    border-radius: 10px;
+    flex: 1 1 22rem;
+    min-width: 0;                   /* pa këtë, iframe shkakton scroll horizontal në telefon */
+    width: 100%;
+    max-width: 38rem;
+    height: clamp(16rem, 40vh, 32rem);
+    border: 0;
+    border-radius: var(--radius);
 }
 
-.location .contact {
-    flex: 1;
-    font-size: 20px;
-    min-width: 300px;
+.contact {
+    flex: 1 1 18rem;
+    min-width: 0;
+    font-family: var(--font);
+    font-size: clamp(1rem, 0.85rem + 0.6vw, 1.5rem);
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;        /* email-i i gjatë nuk del jashtë ekranit */
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .content {
-        font-size: 20px;
-        width: 90%;
+.contact h1 {
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+    margin-bottom: 0.8rem;
+}
+
+.contact p + p {
+    margin-top: 0.4rem;
+}
+
+/* ---------- Tableta ---------- */
+@media (max-width: 1024px) {
+    :root {
+        --tile: 8rem;
     }
+}
+
+/* ---------- Telefona ---------- */
+@media (max-width: 600px) {
+    :root {
+        --tile: 6.5rem;
+    }
+
     .carousel {
-        width: 90%;
-        max-width: 400px;
+        width: min(100%, calc((100svh - 2rem) * 3 / 4));
     }
-    .carousel img {
-        height: 50vh;
-    }
-    .about-us h2 {
-        font-size: 1.8em;
-    }
-    .about-us p {
-        font-size: 1em;
-    }
-    .location iframe {
-        width: 90%;
-        min-width: unset;
-    }
-    .location {
+
+    .location .content {
         flex-direction: column;
     }
+
+    .location iframe {
+        max-width: 100%;
+        height: 18rem;
+    }
 }
 
-@media (max-width: 480px) {
-    .content {
-        font-size: 18px;
-        width: 95%;
+/* ---------- Telefon i shtrirë (landscape) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .about-us,
+    .location {
+        min-height: 100svh;
+        padding: 0.75rem;
     }
-    .carousel {
-        max-width: 300px;
+
+    .location .content {
+        flex-direction: row;
     }
-    .carousel img {
-        height: 40vh;
-    }
-    .about-us h2 {
-        font-size: 1.5em;
-    }
-    .about-us p {
-        font-size: 0.9em;
-    }
+
     .location iframe {
-        width: 95%;
+        height: 70svh;
     }
-    .contact {
-        font-size: 18px;
+}
+
+/* ---------- Ekrane të mëdhenj / TV ---------- */
+/* Rritim madhësinë bazë dhe gjithçka në rem shkallëzohet vetë */
+@media (min-width: 1920px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 2560px) {
+    html {
+        font-size: 26px;
+    }
+}
+
+@media (min-width: 3200px) {
+    html {
+        font-size: 34px;
+    }
+}
+
+@media (min-width: 3840px) {
+    html {
+        font-size: 42px;
+    }
+}
+
+/* ---------- Respekto përdoruesit që nuk duan animacione ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .pattern {
+        animation: none;
+    }
+
+    .carousel-images {
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
     }
 }
