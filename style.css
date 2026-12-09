@@ -283,18 +283,3 @@ iframe {
         font-size: 42px;
     }
 }
-
-/* ---------- Respekto përdoruesit që nuk duan animacione ---------- */
-@media (prefers-reduced-motion: reduce) {
-    .pattern {
-        animation: none;
-    }
-
-    .carousel-images {
-        transition: none;
-    }
-
-    html {
-        scroll-behavior: auto;
-    }
-}
