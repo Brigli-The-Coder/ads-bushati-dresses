@@ -32,7 +32,7 @@ html {
 body {
     min-height: 100vh;
     font-family: var(--font);
-    background: #000;
+    background: #fff;
     overflow-x: hidden;
 }
 
@@ -63,6 +63,7 @@ iframe {
     justify-content: center;
     align-items: center;
     padding: clamp(0.75rem, 3vh, 3rem) clamp(0.75rem, 3vw, 3rem);
+    background-color: #fff;
     background-image: url(./bushati.png), url(./bushati.png);
     background-size: var(--tile) var(--tile);
     background-repeat: repeat;
