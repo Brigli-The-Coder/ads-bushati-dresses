@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sq">
 
 <head>
     <meta charset="UTF-8">
@@ -11,39 +11,39 @@
 <body>
     <div class="body">
         <div class="pattern">
-        <div class="carousel">
-            <div class="carousel-images">
-                <img src="1.jpg" alt="">
-                <img src="2.jpg" alt="">
-                <img src="3.jpg" alt="">
-                <img src="4.jpg" alt="">
-                <img src="5.jpg" alt="">
-                <img src="6.jpg" alt="">
-                <img src="7.jpg" alt="">
-                <img src="8.jpg" alt="">
-                <img src="9.jpg" alt="">
+            <div class="carousel">
+                <div class="carousel-images">
+                    <img src="1.jpg" alt="Fustan Bushati Dresses 1">
+                    <img src="2.jpg" alt="Fustan Bushati Dresses 2">
+                    <img src="3.jpg" alt="Fustan Bushati Dresses 3">
+                    <img src="4.jpg" alt="Fustan Bushati Dresses 4">
+                    <img src="5.jpg" alt="Fustan Bushati Dresses 5">
+                    <img src="6.jpg" alt="Fustan Bushati Dresses 6">
+                    <img src="7.jpg" alt="Fustan Bushati Dresses 7">
+                    <img src="8.jpg" alt="Fustan Bushati Dresses 8">
+                    <img src="9.jpg" alt="Fustan Bushati Dresses 9">
+                </div>
             </div>
-        </div>
             <div class="navigation"></div>
         </div>
     </div>
+
     <div class="about-us">
-        <video class="background-video" src="./1.mp4" autoplay muted loop></video>
+        <video class="background-video" src="./1.mp4" autoplay muted loop playsinline></video>
         <div class="content">
-        <h2>Përreth Bushati Dresses</h2>
-        <p>Bushati Dresses është e specializuar në veshje të punuara me dorë, të përshtatura sipas dëshirave unike të
-            çdo klienti.<br>Pasioni ynë për mjeshtërinë dhe vëmendja ndaj detajeve sigurojnë veshje cilësore, elegante
-            dhe
-            të personalizuara për çdo rast.</p>
+            <h2>Përreth Bushati Dresses</h2>
+            <p>Bushati Dresses është e specializuar në veshje të punuara me dorë, të përshtatura sipas dëshirave unike
+                të çdo klienti.<br>Pasioni ynë për mjeshtërinë dhe vëmendja ndaj detajeve sigurojnë veshje cilësore,
+                elegante dhe të personalizuara për çdo rast.</p>
         </div>
     </div>
+
     <div class="location">
-        <video class="background-video" src="./2.mp4" autoplay muted loop></video>
+        <video class="background-video" src="./2.mp4" autoplay muted loop playsinline></video>
         <div class="content">
             <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1480.93410066528!2d19.508583834454335!3d42.067444352364014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134e01e23a7f5c25%3A0x779d00a6de2dc162!2sBushati%20Dresses!5e0!3m2!1sen!2s!4v1742768053641!5m2!1sen!2s"
-                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             <div class="contact">
                 <h1>Na kontaktoni</h1>
                 <p>Numri celularit: +355 69 453 8437</p>
@@ -51,37 +51,33 @@
             </div>
         </div>
     </div>
-    
 
     <script>
         const images = document.querySelector('.carousel-images');
         let index = 0;
         const totalImages = images.children.length;
-    
+
         function slideImages() {
             index = (index + 1) % totalImages;
             images.style.transform = `translateX(-${index * 100}%)`;
         }
-    
+
         setInterval(slideImages, 2000);
-    
+
         function autoScroll() {
             const documentHeight = document.documentElement.scrollHeight;
             const windowHeight = window.innerHeight;
-    
+
             if (window.scrollY + windowHeight >= documentHeight - 1) {
-                // Smoothly reset scroll to the top
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
-                // Otherwise, scroll down by window height
                 window.scrollBy({ top: windowHeight, behavior: 'smooth' });
             }
         }
-    
-        // Scroll every 15 seconds
+
+        // Scroll çdo 15 sekonda
         setInterval(autoScroll, 15000);
     </script>
-    
 </body>
 
 </html>
