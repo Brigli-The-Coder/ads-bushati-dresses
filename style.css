@@ -52,7 +52,7 @@ iframe {
     position: relative;
     width: 100%;
     height: 100vh;
-    height: 100svh;
+    height: 100dvh;
     overflow: hidden;
 }
 
@@ -92,7 +92,7 @@ iframe {
 
     /* Gjerësia kufizohet nga gjerësia E DHE nga lartësia e ekranit,
        kështu foto nuk del kurrë jashtë ekranit dhe nuk deformohet */
-    width: min(100%, calc((100svh - 2 * clamp(0.75rem, 3vh, 3rem)) * 3 / 4), 70rem);
+    width: min(100%, calc((100dvh - 2 * clamp(0.75rem, 3vh, 3rem)) * 3 / 4), 70rem);
 }
 
 .carousel-images {
@@ -133,7 +133,7 @@ iframe {
     position: relative;
     width: 100%;
     min-height: 100vh;
-    min-height: 100svh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -229,7 +229,7 @@ iframe {
     }
 
     .carousel {
-        width: min(100%, calc((100svh - 2rem) * 3 / 4));
+        width: min(100%, calc((100dvh - 2rem) * 3 / 4));
     }
 
     .location .content {
@@ -246,7 +246,7 @@ iframe {
 @media (max-height: 500px) and (orientation: landscape) {
     .about-us,
     .location {
-        min-height: 100svh;
+        min-height: 100dvh;
         padding: 0.75rem;
     }
 
@@ -255,7 +255,7 @@ iframe {
     }
 
     .location iframe {
-        height: 70svh;
+        height: 70dvh;
     }
 }
 
